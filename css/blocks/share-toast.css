@@ -48,8 +48,12 @@
 
 @media (min-width: 48em) {
   .share-toast {
-    inset-inline-start: 27rem;
-    inset-block-end: 7rem;
+    inset:auto;
+    inset-inline-start: calc(100% + var(--space-toast-offset));
+    inset-inline-start: 70.5%;
+    translate: 0 -200%;
+    
+
     width: max-content;
     border-radius: var(--border-radius-card);
   }
@@ -72,8 +76,7 @@
 
 @media (min-width: 64em) {
   .share-toast {
-    inset-inline-start: 34.8rem;
-    inset-block-end: 6rem;
+    inset-inline-start: 76%;
   }
 
   .share-toast::after {
