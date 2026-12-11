@@ -11,6 +11,7 @@ function isOpen() {
 
 function openShare() {
   shareToast.hidden = false;
+  shareToast.setAttribute("aria-hidden", "false");
   void shareToast.offsetWidth;
 
   shareToast.classList.add("toast--is-active");
@@ -36,6 +37,7 @@ async function closeShare({ returnFocus = true } = {}) {
 
   if (!isOpen()) {
     shareToast.hidden = true;
+    shareToast.setAttribute("aria-hidden", "true");
   }
 }
 
