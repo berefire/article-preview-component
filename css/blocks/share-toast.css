@@ -88,6 +88,7 @@
 @media (prefers-reduced-motion: reduce) {
   .share-toast {
     transition: none; /* Turn off transitions completely */
-    transform: none;               /* avoid translating elements */
+    transform: none;  /* avoid translating elements */
+    translate: none; 
   }
 }
