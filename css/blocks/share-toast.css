@@ -11,7 +11,7 @@
 
   transition:
     opacity var(--duration-toast-fade) ease,
-    transform var(--duration-toast-open) cubic-bezier(.2,.8,.2,1);
+    transform var(--duration-toast-open) cubic-bezier(0.2, 0.8, 0.2, 1);
 
   background-color: var(--bg-share-toast);
   border-radius: 0 0 var(--border-radius-card) var(--border-radius-card);
@@ -19,6 +19,10 @@
   flex-direction: row;
   gap: var(--gap-share-toast);
   box-shadow: var(--shadow-toast);
+}
+
+.share {
+  display: flex;
 }
 
 .share-toast[hidden] {
@@ -47,11 +51,15 @@
 }
 
 @media (min-width: 48em) {
+  .share {
+    position: relative;
+  }
+
   .share-toast {
-    inset:auto; 
-    inset-inline-start: 70.5%;
-    translate: 0 -200%;
-    
+    inset: auto;
+    inset-block-end: calc(100% + var(--space-toast-offset));
+    inset-inline-start: 50%;
+    translate: -50% 0;
 
     width: max-content;
     border-radius: var(--border-radius-card);
@@ -60,11 +68,10 @@
   .share-toast::after {
     content: "";
     position: absolute;
-    z-index: 1;
 
-    inset-block-end: calc(-11 / var(--base) * 1rem);
+    inset-block-start: calc(100% - 0.0625rem); /* right under the toast */
     inset-inline-start: 50%;
-    transform: translateX(-70%);
+    translate: -50% 0; /* centered, so it points at the button */
     clip-path: polygon(0 0, 100% 0, 50% 100%);
 
     inline-size: var(--triangle-inline-size);
@@ -73,22 +80,10 @@
   }
 }
 
-@media (min-width: 64em) {
-  .share-toast {
-    inset-inline-start: 76%;
-  }
-
-  .share-toast::after {
-    inset-block-end: calc(-11 / var(--base) * 1rem);
-    inset-inline-start: 48%;
-  }
-}
-
 /* Disable or simplify transitions for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .share-toast {
     transition: none; /* Turn off transitions completely */
-    transform: none;  /* avoid translating elements */
-    translate: none; 
+    transform: none; /* avoid translating elements */
   }
 }
