@@ -1,6 +1,6 @@
 .share-button {
   position: relative;
-  z-index: 10;
+  z-index: 4;
   padding: 0;
   block-size: var(--share-button-block-size);
   inline-size: var(--share-button-inline-size);

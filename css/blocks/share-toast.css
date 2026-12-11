@@ -21,6 +21,10 @@
   box-shadow: var(--shadow-toast);
 }
 
+.share-toast[hidden] {
+  display: none;
+}
+
 .toast--is-active {
   opacity: 1;
   transform: translateY(0);
