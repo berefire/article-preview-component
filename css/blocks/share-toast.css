@@ -48,8 +48,7 @@
 
 @media (min-width: 48em) {
   .share-toast {
-    inset:auto;
-    inset-inline-start: calc(100% + var(--space-toast-offset));
+    inset:auto; 
     inset-inline-start: 70.5%;
     translate: 0 -200%;
     
