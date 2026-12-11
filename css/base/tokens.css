@@ -49,6 +49,7 @@
   --gap-icon-socials: var(--spacing-200);
   --stack-article-card-information: var(--spacing-300);
   --stack-article-card-content: var(--spacing-600);
+  --space-toast-offset: calc(24 / var(--base) * 1rem);
 
   /* Font sizes */
   --fs-text-title: var(--font-size-800);
@@ -93,6 +94,7 @@
 
   /* Decoration thicknesss */
   --thickness-s: 0.08em;
+  --thickness-m: 0.12em;
 
   /* Undeline-offset */
   --offset-m: 0.15em;
