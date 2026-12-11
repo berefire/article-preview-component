@@ -5,32 +5,42 @@ let isInitialized = false;
 let boundHandleClickOutsideRef = null;
 let boundHandleEscapeRef = null;
 
-function toggleShare() {
-  const isActive = shareToast.classList.toggle("toast--is-active");
+function isOpen() {
+  return shareToast.classList.contains("toast--is-active"); 
+}
 
-  shareToast.hidden = !isActive;
+function openShare() {
+  shareToast.hidden = false;
+  void shareToast.offsetWidth;
 
-  shareButton.classList.toggle("button--is-active", isActive);
-  shareButton.setAttribute("aria-expanded", String(isActive));
+  shareToast.classList.add("toast--is-active");
+  shareButton.classList.add("button--is-active");
+  shareButton.setAttribute("aria-expanded", "true");
 
-  if (isActive) {
-    const firstLink = shareToast.querySelector("a");
-    firstLink?.focus();
+  shareToast.querySelector("a")?.focus();
+}
 
-    shareToast.setAttribute("aria-hidden", "false");
-  } else {
-    shareToast.setAttribute("aria-hidden", "true");
+async function closeShare({ returnFocus = true } = {}) {
+  if (!isOpen()) return;
+
+  shareToast.classList.remove("toast--is-active");
+  shareButton.classList.remove("button--is-active");
+  shareButton.setAttribute("aria-expanded", "false");
+  if (returnFocus) {
+    shareButton.focus();
+  }
+
+  await Promise.allSettled(
+    shareToast.getAnimations().map(animation => animation.finished)
+  );
+
+  if (!isOpen()) {
+    shareToast.hidden = true;
   }
 }
 
-function closeShare() {
-  shareToast.classList.remove("toast--is-active");
-  shareToast.hidden = true;
-  shareButton.classList.remove("button--is-active");
-  shareButton.setAttribute("aria-expanded", "false");
-  shareToast.setAttribute("aria-hidden", "true");
-
-  shareButton.focus();
+function toggleShare() {
+  isOpen() ? closeShare() : openShare();
 }
 
 function handleClickOutside(event) {
@@ -38,7 +48,7 @@ function handleClickOutside(event) {
     !shareToast.contains(event.target) &&
     !shareButton.contains(event.target)
   ) {
-    closeShare();
+    closeShare({ returnFocus: false });
   }
 }
 
